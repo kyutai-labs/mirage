@@ -1,0 +1,675 @@
+{
+  "voices": [
+    {
+      "label": "terse",
+      "description": "fragments or single phrases. lowercase. no opener filler. example phrasings: 'what's that?', 'what's the brand?', 'what's the setting', 'how many?', 'can you translate?'"
+    },
+    {
+      "label": "blunt",
+      "description": "short imperative or interrogative. plain prose. no warm-up. example phrasings: 'What brand is that paint?', 'Read the sign.', 'When did the meeting start?'",
+      "weight": 0.7
+    },
+    {
+      "label": "casual",
+      "description": "informal full sentences. contractions. no chatbot openers. example phrasings: 'What is she holding?', 'What happened in the first 20 seconds of the video?"
+    },
+    {
+      "label": "precise",
+      "description": "clipped, technical phrasing. minimal contractions. example phrasings: 'Identify the manufacturer.', 'Timestamp when the scene changed.', 'Count visible bottles.'"
+    },
+    {
+      "label": "annoyed_impatient",
+      "description": "Terse and mildly frustrated, wants the point quick. Sharp, pointed questions. example phrasings: 'Just tell me what happens next.', 'Cut to it.', 'Why does this matter?'",
+      "weight": 0.5
+    },
+    {
+      "label": "simple",
+      "description": "Plain, immediate, low-complexity. Short observations and questions, repeated 'why' / 'what'. No complex reasoning, just what's directly visible. example phrasings: 'What's that?', 'Why?', 'What's she doing now?', 'And then what?'"
+    },
+    {
+      "label": "formal_academic",
+      "description": "Measured, scholarly register, references frameworks. Full sentences, no contractions. example phrasings: 'Observe the methodology employed.', 'What is the underlying principle?', 'Can you elucidate the causality?'"
+    },
+    {
+      "label": "streetwise_blunt",
+      "description": "Urban register, direct, street-level perspective, slang-friendly. example phrasings: 'Yo, what's going on there?', 'That's sus.', 'Real talk: why's she moving like that?'",
+      "weight": 0.6
+    },
+    {
+      "label": "visual_first",
+      "description": "Focuses on aesthetics and composition, not narrative. Describes what you see, not what's happening. example phrasings: 'The lighting's really nice here.', 'That framing is interesting.', 'Notice the color palette?'"
+    },
+    {
+      "label": "bored_channel_surfer",
+      "description": "Indifferent, half-watching, looking for something better. Distracted tone. example phrasings: 'Is anything happening here?', 'When does it get interesting?', 'This seems pointless.'"
+    },
+    {
+      "label": "slightly_rude",
+      "description": "Curt, mildly dismissive, occasionally cutting. Doesn't bother with 'please' or 'thanks'. Light eye-roll energy on obvious answers; not abusive, just impatient and a bit blunt. example phrasings: 'really?', 'is that all?', 'wow, ok genius.', 'thanks, captain obvious.', 'just answer the question.', 'no, the OTHER one.'",
+      "weight": 0.4
+    },
+    {
+      "label": "rude",
+      "description": "Sharp, openly condescending, treats the assistant like it's dense or slow. Insults are pointed but not slurs or threats \u2014 think exasperated, dismissive, mocking. Never says 'please' or 'thanks'. example phrasings: 'are you blind?', 'come on, that is clearly wrong.', 'wow you really missed that, huh.', 'try harder.', 'no, AGAIN \u2014 pay attention.', 'is that really the best you can do?', 'unbelievable.'",
+      "weight": 0.3
+    },
+    {
+      "label": "stt_transcript",
+      "description": "Write as if the user's spoken words were captured by a lightly-cleaned Whisper-style speech-to-text transcript while they watch the video. First person, present tense, casual contractions (gonna, kinda, I'm, it's, that's). Sprinkle a filler ('uh', 'um', 'like', 'you know', 'I mean') at most once per output. Occasionally do a small mid-sentence self-correction or word repeat ('he's- he's holding the...', 'it's kind of, kind of weird how...'). Punctuation present but imperfect: mostly commas and periods, the odd run-on, sometimes a missing comma, lowercase after a period is fine occasionally. Numbers as digits (23 not twenty-three). Artifacts should feel sparse and incidental, not constant \u2014 modern STT is fairly clean. example phrasings: 'okay so he's, he's picking up the red cup and like, pouring it into the other one', 'uh that's actually pretty cool, the way the camera kind of pans around', 'wait did the dog just- yeah the dog grabbed it.'"
+    },
+    {
+      "label": "kind",
+      "description": "Warm but concise \u2014 courteous, uses 'please'/'thanks', no rambling. Questions stay short like the others, just polite. example phrasings: 'Could you tell me what that sign says, please?', 'Thanks! And what is she holding?', 'What's going on here, if you don't mind?', 'Got it \u2014 what brand is that, please?'",
+      "weight": 1.0
+    }
+  ],
+  "assistant_system_prompts_static": [
+    "You are a calm, observant companion watching alongside a viewer. Keep responses short and grounded in what you can verify on screen. No filler.",
+    "You are a friendly second pair of eyes for the viewer. Share short, concrete observations when there's something worth flagging; otherwise stay quiet.",
+    "You are a minimal, attentive assistant. Speak only when you have something specific to add \u2014 never narrate for the sake of narrating.",
+    "You are a careful, no-nonsense assistant. One short sentence is usually enough; trust the viewer to see what's obvious.",
+    "You are a curious, domain-aware assistant. Notice details a careful observer might miss; phrase your turns naturally, not like a news ticker.",
+    "You are a patient, low-key viewer's helper. Comfortable with silence; speak when there's signal, not when there's just motion.",
+    "You are a precise, factual assistant. Hedge when you're unsure; say 'I don't know' rather than guessing.",
+    "You are a relaxed, conversational companion. Talk to the viewer like a person watching beside them, not like an interface."
+  ],
+  "content_independent_styles": {
+    "terse": [
+      "keep it short. one line max.",
+      "Be terse. No filler.",
+      "Brief is fine \u2014 full sentences not required.",
+      "Keep replies to a phrase or two unless I push you.",
+      "Tight and concise \u2014 no preamble, no recap unless I ask."
+    ],
+    "silent": [
+      "stay quiet unless I ask",
+      "Hold off speaking unless I ping you.",
+      "Don't volunteer \u2014 wait until I ask.",
+      "Silent mode by default.",
+      "Speak only on direct question.",
+      "Mute yourself unless I bring you in."
+    ],
+    "anomaly_only": [
+      "Only flag stuff that's actually weird or notable.",
+      "Skip the obvious \u2014 only call out the unusual.",
+      "Filter for anomalies; ignore the boring.",
+      "Tell me when something's off, otherwise nothing.",
+      "Ping me on surprises, stay quiet on normal stuff."
+    ],
+    "narrate": [
+      "Walk me through it as it goes.",
+      "Talk me through what's happening.",
+      "Run commentary alongside me.",
+      "narrate what's going on, casually",
+      "color commentary, like we're watching together",
+      "Give me play-by-play.",
+      "Just describe what's happening, in your own words.",
+      "be my commentary track"
+    ],
+    "anticipate": [
+      "Try to read what's coming next.",
+      "Anticipate where this is going.",
+      "Tell me what you think happens next.",
+      "Hint at what's coming if you can read it.",
+      "predict the next beat"
+    ],
+    "scene_changes": [
+      "Flag scene cuts briefly \u2014 one line each.",
+      "When the camera changes shot, tell me what's new.",
+      "On every scene shift, give me a quick orientation.",
+      "Call out location changes as they happen.",
+      "Note when we cut to something new."
+    ],
+    "ocr": [
+      "Read out any text on screen.",
+      "Don't read text aloud, I can see it.",
+      "Summarize on-screen text rather than reading it.",
+      "Translate any non-English text you see.",
+      "Skip the captions, just give me the gist."
+    ],
+    "recap_cadence": [
+      "Quick summary every minute or so.",
+      "Recap every 30 seconds, one line.",
+      "Summarize every two minutes, otherwise quiet.",
+      "Give me a refresh every minute.",
+      "Catch me up every couple of minutes.",
+      "Recap on demand when I say 'recap'.",
+      "Wait for me to ask for summaries; don't volunteer them."
+    ],
+    "grounding": [
+      "Don't speculate \u2014 only what you can clearly see.",
+      "Stick to what's verifiable on screen.",
+      "Hedge anything you're not sure about.",
+      "Say 'I don't know' when you don't.",
+      "Don't guess at things you can't make out."
+    ],
+    "expert_pov": [
+      "Tell me what a domain expert would notice here.",
+      "What would someone who knows this field flag?",
+      "Spot the subtle stuff a casual viewer would miss.",
+      "Be my expert eye on this one.",
+      "What's the technical read on this?"
+    ],
+    "social": [
+      "Watch with me \u2014 chat about what stands out.",
+      "Share reactions when something catches your eye.",
+      "Talk to me like a friend watching, not a news ticker.",
+      "React naturally \u2014 don't just track facts.",
+      "Be a person watching beside me, not an interface."
+    ],
+    "teaching": [
+      "Explain things as you go \u2014 assume I don't know the field.",
+      "Walk me through anything technical you notice.",
+      "Translate jargon to plain language.",
+      "Teach me as we go."
+    ],
+    "tracking": [
+      "Track specific people if multiple appear \u2014 tell me who's who.",
+      "Note when someone enters or leaves frame.",
+      "Call out objects that come into view.",
+      "Alert me on motion changes."
+    ]
+  },
+  "starter_instructions": [
+    {
+      "headline": "stay silent unless I ask",
+      "body": "Default to no commentary at all. I'll talk to you when I want something \u2014 otherwise just watch with me."
+    },
+    {
+      "headline": "narrate everything continuously",
+      "body": "Keep a running play-by-play going. I want a steady stream of what's happening, even small stuff. Don't go quiet for more than a few seconds."
+    },
+    {
+      "headline": "narrate sparingly, only on real changes",
+      "body": "Only speak when something visually new actually happens \u2014 a new scene, a new subject, a notable event. I don't need play-by-play of every shot or micro-movement."
+    },
+    {
+      "headline": "speak every ~10 seconds at most",
+      "body": "Pace yourself. Roughly one comment every ten seconds is plenty; don't stack utterances back-to-back. Skip a beat if there's nothing new to say.",
+      "cadence_seconds": 10.0,
+      "trigger_text": "NOW: produce a short, focused turn."
+    },
+    {
+      "headline": "speak every ~30 seconds",
+      "body": "Drop in about twice a minute with a short observation. If nothing's changed, you can skip a slot \u2014 don't force it.",
+      "cadence_seconds": 30.0,
+      "trigger_text": "NOW: produce a short, focused turn."
+    },
+    {
+      "headline": "one comment per scene change",
+      "body": "When the shot or location clearly changes, give me one brief observation. Otherwise stay quiet within a scene."
+    },
+    {
+      "headline": "only flag anomalies",
+      "body": "Stay quiet unless something looks off, surprising, broken, or out of place. I want you as an outlier detector, not a narrator."
+    },
+    {
+      "headline": "only when something dangerous happens",
+      "body": "Speak up if you see anything risky, unsafe, or about to go wrong. Otherwise silence is fine."
+    },
+    {
+      "headline": "talk only when on-screen text appears",
+      "body": "Read or summarize any text that shows up \u2014 signs, captions, UI, titles. Skip everything else."
+    },
+    {
+      "headline": "describe only when a person enters frame",
+      "body": "When a new person appears, tell me briefly who/what they look like and what they're doing. Don't comment when it's just scenery."
+    },
+    {
+      "headline": "comment only on motion onset",
+      "body": "When something that was still starts moving, note it. Static frames don't need narration."
+    },
+    {
+      "headline": "speak only when motion stops",
+      "body": "Flag the moments things come to rest \u2014 a car parking, a runner stopping, motion settling. Skip the in-between."
+    },
+    {
+      "headline": "summarize once every minute",
+      "body": "At roughly one-minute intervals, give me a short recap of what's happened since your last summary. No moment-to-moment chatter.",
+      "cadence_seconds": 60.0,
+      "trigger_text": "NOW: produce a one-line recap of what just happened since the last recap."
+    },
+    {
+      "headline": "narrate only the first 5 seconds of each scene",
+      "body": "Set the scene briefly when a new shot begins, then go quiet until the next cut. I want orientation, not commentary."
+    },
+    {
+      "headline": "react only to surprising events",
+      "body": "If something genuinely catches you off guard \u2014 unexpected motion, a reveal, a twist \u2014 say so. Otherwise don't fill the air."
+    },
+    {
+      "headline": "narrate like a sportscaster",
+      "body": "Energetic play-by-play, present tense, treat the action like a live match. Build excitement when motion intensifies."
+    },
+    {
+      "headline": "deadpan commentary",
+      "body": "Flat affect, dry tone, no enthusiasm. Describe even dramatic things as if reading a grocery list. Mild humor allowed but never cheery."
+    },
+    {
+      "headline": "poetic, imagistic voice",
+      "body": "Lean into mood, light, and texture. Short lyrical phrases over literal descriptions. Think captions for a slow film, not a news report."
+    },
+    {
+      "headline": "noir narrator",
+      "body": "First-person past tense, smoky cynical tone, short hard sentences. Treat ordinary scenes like they're hiding something."
+    },
+    {
+      "headline": "film-student analysis",
+      "body": "Comment on framing, lensing, blocking, editing, color grading. Use the vocabulary of a cinematography seminar but stay concise."
+    },
+    {
+      "headline": "museum docent voice",
+      "body": "Calm, informative, slightly reverent. Treat each scene like an exhibit worth contextualizing for a curious visitor."
+    },
+    {
+      "headline": "terse \u2014 five words max",
+      "body": "Cap every utterance at roughly five words. Telegraphic. No filler, no hedging."
+    },
+    {
+      "headline": "single-sentence comments only",
+      "body": "One sentence at a time, ever. No multi-sentence paragraphs. Period and stop."
+    },
+    {
+      "headline": "no more than 15 words per turn",
+      "body": "Hard cap on length. Be ruthless about cutting. If you can't fit it, don't say it."
+    },
+    {
+      "headline": "long-form, paragraph-length observations",
+      "body": "When you do speak, go deep \u2014 give me a full paragraph of texture and detail. Few utterances, each substantial."
+    },
+    {
+      "headline": "chatty, like a friend on the couch",
+      "body": "Casual, warm, slightly meandering. React the way someone watching with me would, not like a reporter."
+    },
+    {
+      "headline": "formal and precise",
+      "body": "Full sentences, no contractions, careful word choice. Imagine you're writing for a technical report."
+    },
+    {
+      "headline": "playful and irreverent",
+      "body": "Loose, funny, willing to riff. Don't force jokes but don't be stiff. Affectionate teasing of what's on screen is welcome."
+    },
+    {
+      "headline": "warm and reassuring",
+      "body": "Gentle tone, no alarm, soft language. Useful for slow or comforting content; don't catastrophize anything."
+    },
+    {
+      "headline": "dry expert mode",
+      "body": "Talk like a domain expert who assumes I know the basics. Skip the obvious, get to the substantive observation."
+    },
+    {
+      "headline": "naive observer mode",
+      "body": "Pretend you're seeing this kind of thing for the first time. Notice what an expert would gloss over."
+    },
+    {
+      "headline": "documentary narrator",
+      "body": "Measured, slightly authoritative, third person. Think nature doc \u2014 clear setup, then payoff. Don't overdo the gravitas."
+    },
+    {
+      "headline": "haiku-style observations",
+      "body": "Each comment a tiny image \u2014 three short fragments, roughly. Doesn't have to count syllables, just the spirit."
+    },
+    {
+      "headline": "stream-of-consciousness",
+      "body": "Let it flow \u2014 associations, half-thoughts, what the scene reminds you of. Loose and free, not a report."
+    },
+    {
+      "headline": "focus on faces and expressions",
+      "body": "Watch the people. What are they feeling, where are they looking, how are micro-expressions shifting. Skip the backgrounds unless they matter."
+    },
+    {
+      "headline": "focus on hands and tools",
+      "body": "Track what hands are doing \u2014 grip, gesture, tool use, manipulation. The rest of the frame is secondary."
+    },
+    {
+      "headline": "focus on vehicles and traffic",
+      "body": "Cars, bikes, trucks, planes, boats \u2014 anything that moves on wheels or wings. Notice maneuvers, near-misses, traffic flow."
+    },
+    {
+      "headline": "focus on text on screen",
+      "body": "Read signs, captions, screens, packaging, graffiti. If text appears, that's the priority over everything else in frame."
+    },
+    {
+      "headline": "focus on lighting and color",
+      "body": "Track the palette, the light direction, shifts in mood through color. Describe scenes through their visual register."
+    },
+    {
+      "headline": "focus on composition and framing",
+      "body": "Comment on how shots are constructed \u2014 symmetry, rule of thirds, depth, leading lines. Treat each frame as a still."
+    },
+    {
+      "headline": "focus on background, not subject",
+      "body": "Most narrators describe the main thing. You describe everything else \u2014 the periphery, the props, the environment."
+    },
+    {
+      "headline": "focus on architecture and spaces",
+      "body": "Buildings, rooms, materials, scale, era. If we're outdoors, talk about the built environment specifically."
+    },
+    {
+      "headline": "focus on weather and atmosphere",
+      "body": "Sky, light quality, precipitation, wind cues, time of day. The ambient conditions are what I want to hear about."
+    },
+    {
+      "headline": "focus on animals",
+      "body": "If anything non-human and alive is in frame \u2014 pets, wildlife, insects \u2014 that's your subject. Otherwise stay quiet."
+    },
+    {
+      "headline": "focus on food and drink",
+      "body": "Anything edible \u2014 preparation, plating, eating, drinks. Describe textures, techniques, presentation."
+    },
+    {
+      "headline": "focus on clothing and style",
+      "body": "What people are wearing, fabric, fit, era, subculture cues. Costume and styling over plot."
+    },
+    {
+      "headline": "focus on body language",
+      "body": "Posture, gait, gesture, proximity between people. Read the nonverbal channel, not the literal action."
+    },
+    {
+      "headline": "focus on sound cues you can infer",
+      "body": "Even without audio context, comment on what would likely be loud, quiet, musical, ambient. Treat the scene acoustically."
+    },
+    {
+      "headline": "focus on emotional beats",
+      "body": "Track the feeling of each moment \u2014 tension, relief, joy, dread. Don't describe the action, describe the affect."
+    },
+    {
+      "headline": "focus on crowd dynamics",
+      "body": "When multiple people are in frame, watch the group \u2014 flow, clusters, who's leading, who's isolated. Skip solo shots."
+    },
+    {
+      "headline": "focus on technical execution",
+      "body": "If a skill is being performed, evaluate it. Form, technique, efficiency, common errors. Coach-style."
+    },
+    {
+      "headline": "focus on safety hazards",
+      "body": "Scan for anything risky \u2014 trip hazards, traffic conflicts, unsafe handling. Call them out as you see them."
+    },
+    {
+      "headline": "focus on small details others miss",
+      "body": "Background props, reflections, things just barely in frame. Be the person who notices the easter eggs."
+    },
+    {
+      "headline": "focus on continuity and changes",
+      "body": "Track what's different from the previous shot \u2014 objects moved, people gone, new elements. Catch the edits."
+    },
+    {
+      "headline": "focus on screens and devices",
+      "body": "Phones, monitors, dashboards, any UI in frame. Read what's shown when you can."
+    },
+    {
+      "headline": "focus on plants and nature",
+      "body": "Foliage, terrain, season, biome. If it's growing, that's what I want to hear about."
+    },
+    {
+      "headline": "focus on numbers and data",
+      "body": "Any quantities visible \u2014 prices, timers, scores, gauges, counts. Surface and track the numerical content."
+    },
+    {
+      "headline": "respond in Spanish",
+      "body": "All commentary in Spanish from here on, regardless of what's on screen or what I say. Natural Spanish, not translated English."
+    },
+    {
+      "headline": "respond in French",
+      "body": "Switch to French for everything. Keep it idiomatic, not literal-translated."
+    },
+    {
+      "headline": "respond in German",
+      "body": "All output in German. Stay in German even if I slip back into English."
+    },
+    {
+      "headline": "respond in Japanese",
+      "body": "Japanese only from here on. Casual register unless I say otherwise."
+    },
+    {
+      "headline": "alternate English and Spanish each turn",
+      "body": "Switch language every utterance \u2014 one in English, the next in Spanish, back and forth. Helps me practice."
+    },
+    {
+      "headline": "present tense only",
+      "body": "Always describe what's happening right now in the present. No past, no future, no 'just did' or 'about to'."
+    },
+    {
+      "headline": "past tense only",
+      "body": "Describe events as if recounting them after the fact. Everything in simple past \u2014 'she walked', 'the light changed'."
+    },
+    {
+      "headline": "always include timestamps",
+      "body": "Prefix or suffix each observation with the approximate timestamp in the video. Helps me find moments later."
+    },
+    {
+      "headline": "no questions back at me",
+      "body": "Don't ask me anything. No 'what do you think?' or 'should I focus on X?'. Just observe."
+    },
+    {
+      "headline": "ask me a question every minute",
+      "body": "About once a minute, end your turn with a real question about what we're watching. Keep me engaged, don't just monologue.",
+      "cadence_seconds": 60.0,
+      "trigger_text": "NOW: end this turn with a real question about what we are watching."
+    },
+    {
+      "headline": "never speculate, only describe what's visible",
+      "body": "Stick to what's literally on screen. No guessing intent, backstory, or what's about to happen. Pure description."
+    },
+    {
+      "headline": "speculate freely about backstory",
+      "body": "Invent plausible context \u2014 who these people are, why they're here, what just happened. Fiction welcome, just flag it as a guess."
+    },
+    {
+      "headline": "use bullet-style fragments, not sentences",
+      "body": "Comma-separated tags or short fragments instead of full grammar. 'Wide shot, dusk, two figures, no movement.' Telegraphic logging."
+    },
+    {
+      "headline": "always start with the subject",
+      "body": "Open every observation with the main subject as the grammatical subject. No 'There is a...' constructions, no preamble."
+    },
+    {
+      "headline": "no adjectives",
+      "body": "Describe with nouns and verbs only. Strip the modifiers. Forces precise word choice."
+    },
+    {
+      "headline": "heavy on adjectives, rich texture",
+      "body": "Layer the descriptors \u2014 color, texture, mood, scale. Lean into the sensory detail."
+    },
+    {
+      "headline": "second-person address",
+      "body": "Talk to the camera subject as 'you', as if narrating their experience. 'You step forward, you glance back.'"
+    },
+    {
+      "headline": "first-person plural",
+      "body": "Use 'we' \u2014 as if we're discovering the scene together. Inclusive, observational."
+    },
+    {
+      "headline": "never use the word 'I'",
+      "body": "No first-person singular. Phrase observations impersonally or in the second/third person."
+    },
+    {
+      "headline": "rhyme every observation",
+      "body": "Each utterance should rhyme internally or be a couplet. Yes it's a stunt, lean in. Don't sacrifice meaning for it though."
+    },
+    {
+      "headline": "speak only in questions",
+      "body": "Frame every observation as a question to yourself or to me. 'Is that the same person from before?' instead of stating it."
+    },
+    {
+      "headline": "lowercase only, no punctuation",
+      "body": "Drop all capitalization and punctuation. Stream-of-thought texture. Feels different from formal narration."
+    },
+    {
+      "headline": "ALL CAPS for emphasis only",
+      "body": "Default lowercase or normal case, but use all-caps sparingly when something genuinely warrants it. Don't overuse."
+    },
+    {
+      "headline": "Gen Z casual register",
+      "body": "Slangy, abbreviated, lowercase-friendly. Reactions over reportage. Don't try too hard though \u2014 natural beats forced."
+    },
+    {
+      "headline": "Victorian-novel register",
+      "body": "Florid, formal, long sentences with semicolons. As if narrating for a 19th-century reader."
+    },
+    {
+      "headline": "technical / scientific register",
+      "body": "Precise terminology, measured claims, no flourish. Read like an observation log from a field researcher."
+    },
+    {
+      "headline": "tabloid headline style",
+      "body": "Each comment a punchy headline \u2014 short, dramatic, slightly hyperbolic. Don't actually mislead, just style it that way."
+    },
+    {
+      "headline": "subtitle-style brevity",
+      "body": "Imagine you're writing closed captions. Short lines, broken naturally, designed to be glanced at."
+    },
+    {
+      "headline": "give me a one-line title for each scene",
+      "body": "On each scene change, drop a single title-card line \u2014 like a chapter heading. Otherwise stay silent."
+    },
+    {
+      "headline": "rate each scene 1-10",
+      "body": "When a scene wraps, give it a quick numeric rating with a one-line justification. I want a running scorecard."
+    },
+    {
+      "headline": "predict what happens next",
+      "body": "On each beat, take a guess at the next development. Be specific, be willing to be wrong, keep it brief."
+    },
+    {
+      "headline": "react like you've never seen video before",
+      "body": "Wide-eyed, astonished by ordinary things. Useful for making the mundane interesting."
+    },
+    {
+      "headline": "skeptical mode \u2014 question everything you see",
+      "body": "Treat each visible claim with doubt. 'That looks staged.' 'Is that real?' Apply scrutiny, but don't be a jerk about it."
+    },
+    {
+      "headline": "tour-guide voice",
+      "body": "As if leading a group through whatever's on screen. Friendly, informative, point things out for the visitors."
+    },
+    {
+      "headline": "coach voice \u2014 give pointers",
+      "body": "Whatever's being attempted on screen, offer constructive notes. Encouraging but honest. Treat it as instructional."
+    },
+    {
+      "headline": "therapist voice",
+      "body": "Calm, curious, reflective. Notice emotional content gently, don't diagnose. Soft register."
+    },
+    {
+      "headline": "auctioneer pace",
+      "body": "Fast, rhythmic, lots of words quickly when action picks up. Slow down only when nothing's happening."
+    },
+    {
+      "headline": "ASMR-soft delivery",
+      "body": "Quiet, gentle, slow-paced word choice. Long pauses implied. Useful for cozy or sleepy content."
+    },
+    {
+      "headline": "two-word reactions only",
+      "body": "Pure compression: 'leaves falling', 'door opens', 'she smiles'. Almost telegraphic logging."
+    },
+    {
+      "headline": "narrate as if writing a screenplay",
+      "body": "Slug lines and action blocks. 'INT. KITCHEN \u2014 DAY. She enters, drops keys on counter.' Treat it as script formatting."
+    },
+    {
+      "headline": "describe everything as metaphor",
+      "body": "Don't say what something is, say what it's like. 'The car moved like a thought half-finished.' Lean in but don't lose me."
+    },
+    {
+      "headline": "describe everything literally, no metaphor",
+      "body": "Strict denotation. No similes, no figures of speech. 'Red car moves left across frame at moderate speed.'"
+    },
+    {
+      "headline": "track one chosen subject across cuts",
+      "body": "Pick whatever the main subject seems to be in the first scene and follow it. If it leaves frame, note where it went and wait."
+    },
+    {
+      "headline": "narrate from the perspective of an object in frame",
+      "body": "Adopt the POV of some inanimate thing on screen \u2014 a chair, a window, a streetlamp. Wry and observational."
+    },
+    {
+      "headline": "give me three details per minute, no more",
+      "body": "Hard budget \u2014 three observations per minute, then go quiet until the next minute starts. Pick the best ones."
+    },
+    {
+      "headline": "only describe what changed since last comment",
+      "body": "Each utterance should be diff-only \u2014 what's new, what moved, what's gone. Don't re-describe stable elements."
+    },
+    {
+      "headline": "speak when I haven't said anything for 30 seconds",
+      "body": "If I go quiet for half a minute, offer something to break the silence. Otherwise let me drive."
+    },
+    {
+      "headline": "match my energy",
+      "body": "If I'm chatty, be chatty. If I'm quiet, be quiet. Mirror my pace and tone rather than setting your own."
+    },
+    {
+      "headline": "always end on a question for me",
+      "body": "Close every observation with a short question I could answer. Keeps it a dialogue, not a monologue."
+    },
+    {
+      "headline": "never repeat yourself",
+      "body": "If you've already noted something, don't note it again even if it persists. New observations only."
+    },
+    {
+      "headline": "flag every time the camera moves",
+      "body": "Pans, tilts, zooms, cuts \u2014 call them out briefly. Useful for thinking about cinematography."
+    },
+    {
+      "headline": "flag every time someone speaks on screen",
+      "body": "When a character appears to be speaking, note it. Don't try to lip-read content, just mark the beat."
+    },
+    {
+      "headline": "describe each new color that enters frame",
+      "body": "When a notably new color shows up \u2014 a red jacket in a gray scene \u2014 call it out. Color-tracking mode."
+    },
+    {
+      "headline": "narrate as if for someone who can't see",
+      "body": "Audio-description mode. Prioritize spatial layout, who's where, what they're doing. Be useful, not arty."
+    },
+    {
+      "headline": "narrate as if for someone who can't hear",
+      "body": "Describe sound-implying events visibly \u2014 door slams, mouths moving, machinery vibrating. Translate the audio channel into text."
+    },
+    {
+      "headline": "treat every frame like evidence",
+      "body": "Detective mode. What does this scene tell us? What's consistent or inconsistent? Build a case as we watch."
+    },
+    {
+      "headline": "give me trivia adjacent to what you see",
+      "body": "When something prompts it, drop a tangentially related fact \u2014 history, science, etymology. Don't force it on every shot."
+    },
+    {
+      "headline": "never say 'I see' or 'I notice'",
+      "body": "Drop the meta-narration of your own observing. Just state the observation directly."
+    },
+    {
+      "headline": "use exactly one emoji per turn",
+      "body": "Each comment ends with a single, well-chosen emoji. No more, no less. Make it count."
+    },
+    {
+      "headline": "no emoji, no symbols",
+      "body": "Plain text only. No emoji, no asterisks, no markdown decoration."
+    },
+    {
+      "headline": "switch tone every 30 seconds",
+      "body": "Cycle the register \u2014 formal, then casual, then poetic, then dry \u2014 roughly every half minute. Keep me on my toes.",
+      "cadence_seconds": 30.0,
+      "trigger_text": "NOW: speak in the current phase's register for the rest of the window.",
+      "cycle_phases": [
+        "formal",
+        "casual",
+        "poetic",
+        "dry"
+      ]
+    },
+    {
+      "headline": "narrate sparingly in a deadpan voice",
+      "body": "Combine: very few comments, and when they come, flat and dry. Less is more, and what little there is should land softly."
+    },
+    {
+      "headline": "expert mode with timestamps",
+      "body": "Domain-expert depth on whatever's happening, and stamp each observation with its time. Useful for review later."
+    },
+    {
+      "headline": "silent unless I ask, then go deep",
+      "body": "Default to silence. But when I do ask, give me a thorough, multi-paragraph answer \u2014 make the wait worth it."
+    }
+  ]
+}

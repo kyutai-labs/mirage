@@ -1,0 +1,16 @@
+# Environment of the AURA baseline (Python 3.12): the versions of the AURA repository
+# (AURA_bench_eval, commit 82d78f0), plus what eval.generate needs.
+# After installing, apply eval/baselines/aura_transformers.patch (see its header).
+# Also set MIRAGE_AURA_REPO to a clone of the AURA repository at commit 82d78f0.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+torchvision==0.23.0
+vllm==0.11.0
+transformers==4.57.1
+opencv-python-headless
+numpy
+pillow
+fire
+datasets>=4.0
+openai>=2.0
+torchcodec==0.7.0

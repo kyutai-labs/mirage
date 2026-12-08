@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mirage"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+description = "MIRAGE: Multimodal Interactive Real-time Assistants from Generated Episodes"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{ name = "Amélie Royer", email = "amelie@kyutai.org" }]
+dependencies = [
+    "datasets>=4.0",
+    "einops>=0.8.1",
+    "fire",
+    "huggingface-hub>=1.0",
+    "numpy>=1.26.3",
+    "pillow>=10.4.0",
+    "rich>=12.6.0",
+    "safetensors>=0.5.3",
+    "torch==2.9.0",
+    "torchvision==0.24.0",
+    "torchcodec==0.9.1",
+    "transformers==5.10.1",
+    "flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.9cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
+]
+
+[dependency-groups]
+# Gated DeltaNet kernels for Qwen3.5 (tilelang: a correct GDN backward on Hopper GPUs).
+qwen3_5 = ["flash-linear-attention==0.5.0", "tilelang==0.1.13", "causal-conv1d==1.6.2.post1"]
+eval = ["matplotlib", "openai>=2.0"]
+# Training: the transformers Trainer on DeepSpeed ZeRO-2, wids to read the videos of OneStreamer,
+# and what MIRAPIX needs to generate the streams of Phase 1
+train = ["accelerate>=1.10", "deepspeed>=0.17", "wids", { include-group = "mirapix" }]
+dev = ["pytest>=9.0.2", "ruff==0.14.8", "pyright==1.1.411"]
+# MIRAPIX stream generation (tables are rendered with matplotlib) and its data scripts
+mirapix = ["matplotlib", "numpy", "pyarrow", "pyyaml"]
+# MIRAVID annotation: a client to the annotator VLM
+miravid = ["openai>=2.0", "pydantic", "pyyaml"]
+sweeps = ["launcheon @ git+https://github.com/kyutai-labs/launcheon@v1.0"]
+
+[tool.uv]
+no-build-isolation-package = ["causal-conv1d"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["mirage", "eval", "data"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["mirage/models/lfm3"]
+
+[tool.ruff.lint]
+ignore = ["E731"]
+extend-select = ["I"]
+
+[tool.pyright]
+ignore = ["mirage/models/lfm3"]
+useLibraryCodeForTypes = false
+reportMissingParameterType = true

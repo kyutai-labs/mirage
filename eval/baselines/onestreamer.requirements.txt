@@ -1,0 +1,30 @@
+# Environment of the OneStreamer-4B baseline (Python 3.11, as eval.cells reads TOML with tomllib):
+# the pins of the authors' Eval/requirements.txt (commit 338e5fe of
+# https://github.com/MCG-NJU/OneStreamer), plus what eval.generate needs. Two
+# changes: opencv-python-headless is pinned to a 4.x that accepts numpy 1.26 (the authors install
+# opencv with --no-deps, and their module only imports cv2), and torchcodec is the one built for
+# torch 2.6 with its pre-cxx11 ABI (torchcodec 0.3 and later do not load against it; the frames
+# are decoded by eval.streams). torchcodec needs the FFmpeg 4-7 libraries of the pixi env at run
+# time: LD_LIBRARY_PATH must hold `.pixi/envs/default/lib` (the pixi.toml of this repository).
+# Install with:
+#   uv pip install --python <env>/bin/python --index-strategy unsafe-best-match -r <this file>
+# Also set ONESTREAMER_HARNESS to the Eval/Proactive_Eval directory of a clone of
+# https://github.com/MCG-NJU/OneStreamer at commit 338e5fe.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.57.6
+accelerate==1.12.0
+tokenizers==0.22.2
+safetensors==0.7.0
+qwen-vl-utils==0.0.14
+flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl
+einops==0.8.2
+numpy==1.26.4
+pillow==12.0.0
+opencv-python-headless==4.10.0.84
+torchcodec==0.2.1
+datasets>=4.0
+pyarrow==19.0.1
+fire
+openai>=2.0

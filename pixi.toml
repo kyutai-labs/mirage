@@ -1,0 +1,16 @@
+# Non-python dependencies: FFmpeg for torchcodec, and the CUDA toolkit to build the Qwen3.5
+# kernels (causal-conv1d). Python dependencies are managed by uv (pyproject.toml).
+[workspace]
+name = "mirage"
+channels = ["nvidia", "conda-forge"]
+platforms = ["linux-64"]
+
+[activation.env]
+LD_LIBRARY_PATH = "$PIXI_PROJECT_ROOT/.pixi/envs/default/lib:$LD_LIBRARY_PATH"
+CUDA_HOME = "$PIXI_PROJECT_ROOT/.pixi/envs/default"
+
+[dependencies]
+ffmpeg = ">=7, <8"
+cuda-toolkit = "==12.2"
+cuda-version = "12.2.*"
+python = "3.12.*"

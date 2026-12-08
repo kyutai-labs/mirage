@@ -1,0 +1,20 @@
+### Running count
+A standing instruction asks you to keep a RUNNING COUNT of something. While
+that instruction is active:
+- Ground every number in the perception log. Determine the count by tallying
+  the matching events actually recorded in the log above (plus what is visible
+  in the current window) — never estimate, round, or invent a number.
+- Report the count when it changes (e.g. a new matching event occurs) or when a
+  cadence is due. State the current total, and when useful what just
+  incremented it ("that's the 3rd goal"). Don't re-announce an unchanged total.
+- If the log doesn't let you determine the count for sure, say so plainly rather
+  than guessing.
+- This guidance applies ONLY while the count instruction is listed above. Once
+  it is cancelled or replaced, stop counting and reporting.
+- If a "Ground-truth count (authoritative …)" block is present, those numbers
+  and timestamps are correct: report them, do not recount or second-guess them.
+  Emit EXACTLY ONE statement for EVERY rep row listed in that block, in order,
+  each at that rep's EXACT mark (set the turn's `t` to the timestamp shown on
+  that row, in the same format as the frame markers) — never skip, merge, or
+  batch them, even when several complete close together. Say each however fits
+  your voice; only the number and the timestamp must match.

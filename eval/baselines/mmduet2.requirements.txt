@@ -1,0 +1,22 @@
+# Environment of the MMDuet2 baseline (Python 3.12): the versions of the MMDuet2 harness
+# (proactive_eval/requirements.txt at 7bd91d5) that its client and model code need, plus what
+# eval.generate needs. torch 2.7.0 instead of the harness's 2.4.0: torchcodec (the decoder of
+# eval.streams, with its seek_mode) is only built for torch 2.7 and FFmpeg 7, the version the
+# cluster has. flash-attn 2.8.3 is installed from the wheel below (the vision encoder of the harness
+# needs it: with sdpa attention it builds a mask of the square of the number of patches and runs out
+# of memory), and decord is not used.
+# Also set MMDUET2_HARNESS to the proactive_eval directory of a clone of
+# https://github.com/yellow-binary-tree/MMDuet2 at commit 7bd91d5.
+torch==2.7.0
+torchvision==0.22.0
+transformers==4.49.0
+qwen-vl-utils==0.0.8
+torchcodec==0.3.0
+accelerate==1.14.0
+av==17.1.0
+pillow
+fire
+datasets>=4.0
+tqdm
+numpy
+https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.7cxx11abiTRUE-cp312-cp312-linux_x86_64.whl

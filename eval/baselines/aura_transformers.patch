@@ -1,0 +1,27 @@
+# AURA feeds the model chunks of one second at 1 FPS, which is one or two frames. transformers
+# 4.57.1 refuses fewer than 4 frames; this lets a chunk of two frames through (what the AURA
+# repository documents, AURA_bench_eval README). Apply once, in the AURA environment, with the
+# absolute path of this file:
+#   cd <env>/lib/python3.12/site-packages
+#   patch -p1 --dry-run < /abs/path/eval/baselines/aura_transformers.patch   # check
+#   patch -p1 < /abs/path/eval/baselines/aura_transformers.patch
+--- a/transformers/models/qwen3_vl/video_processing_qwen3_vl.py	2026-12-02 11:21:07.800953495 +0000
++++ b/transformers/models/qwen3_vl/video_processing_qwen3_vl.py	2026-12-02 11:21:07.812614798 +0000
+@@ -41,7 +41,7 @@
+     max_pixels: int = 16 * 16 * 2 * 2 * 2 * 6144,
+ ):
+     if num_frames < temporal_factor:
+-        raise ValueError(f"t:{num_frames} must be larger than temporal_factor:{temporal_factor}")
++        num_frames = temporal_factor
+     if height < factor or width < factor:
+         raise ValueError(f"height:{height} or width:{width} must be larger than factor:{factor}")
+     elif max(height, width) / min(height, width) > 200:
+@@ -97,7 +97,7 @@
+     temporal_patch_size = 2
+     merge_size = 2
+     fps = 2
+-    min_frames = 4
++    min_frames = 2
+     max_frames = 768
+     do_sample_frames = True
+     valid_kwargs = Qwen3VLVideoProcessorInitKwargs

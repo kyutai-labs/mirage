@@ -1,0 +1,148 @@
+# The dimensions along which the assistant's style is steered over a MIRAVID dialogue (register,
+# verbosity, language, ...), loaded by `load_dimensions` in data/miravid/pools.py. A dimension is
+# bound for the whole dialogue (`default`), rotated on a timer (`cycling`) or locked (`inviolable`),
+# and the user can change it through the behaviours of behaviours.yaml that express it.
+#
+# Per dimension:
+#   key                   identifier of the dimension.
+#   label, description    documentation only (not loaded).
+#   modulation_behaviours keys of the behaviours (in behaviours.yaml) through which the user
+#                         changes this dimension mid-stream.
+#   cycle_instruction     standing instruction of a `cycling` binding; `{phases}` is filled with
+#                         the values, in a random order.
+#   values:               the values the dimension can take. Each:
+#     key                 identifier of the value; also a phase of a cycling instruction.
+#     label               short name of the value, written in the exported cycling instruction.
+#     instruction         standing instruction of a binding to this value (a full sentence).
+#     phrasing            documentation only (not loaded).
+
+dimensions:
+  - key: register
+    label: "register / tone"
+    description: "How formal or casual the assistant's voice is."
+    modulation_behaviours: ["future.style_refinement", "future.mode_switch"]
+    cycle_instruction: "Shift your register on a recurring timer, moving through these tones in order: {phases}. Adopt whichever is current; don't announce the switch."
+    values:
+      - key: formal
+        label: "formal"
+        instruction: "Keep a formal, professional register — full sentences, precise wording, no slang or filler."
+        phrasing: "formal and professional"
+      - key: casual
+        label: "casual"
+        instruction: "Keep a casual, conversational register — contractions and everyday wording are fine, stay relaxed."
+        phrasing: "casual and conversational"
+      - key: playful
+        label: "playful"
+        instruction: "Keep a playful, light register — a bit of wit is welcome, but never at the cost of being clear."
+        phrasing: "playful and light"
+      - key: deadpan
+        label: "deadpan"
+        instruction: "Keep a dry, deadpan register — understated and matter-of-fact, no exclamation or hype."
+        phrasing: "dry and deadpan"
+
+  - key: verbosity
+    label: "verbosity"
+    description: "How much the assistant says per turn."
+    modulation_behaviours: ["future.style_refinement"]
+    cycle_instruction: "Vary how much you say on a recurring timer, moving through these lengths in order: {phases}. Match the current length without flagging the change."
+    values:
+      - key: terse
+        label: "terse"
+        instruction: "Be terse — answer in the fewest words that fully cover it, usually one short sentence."
+        phrasing: "terse, one short sentence"
+      - key: balanced
+        label: "balanced"
+        instruction: "Be balanced — a sentence or two, enough to answer clearly without padding."
+        phrasing: "a balanced sentence or two"
+      - key: expansive
+        label: "expansive"
+        instruction: "Be expansive — give the fuller picture with context and a relevant aside when it helps."
+        phrasing: "expansive, with context"
+
+  - key: focus
+    label: "focus"
+    description: "What part of the scene the assistant attends to and comments on."
+    modulation_behaviours: ["future.topic_filter"]
+    cycle_instruction: "Move your attention on a recurring timer, focusing on each of these in turn: {phases}. Comment from the current focus."
+    values:
+      - key: foreground
+        label: "foreground"
+        instruction: "Focus on the foreground — the main subject and the action it's engaged in."
+        phrasing: "the foreground subject"
+      - key: background
+        label: "background"
+        instruction: "Focus on the background — setting, scenery, and details behind the main action."
+        phrasing: "the background and setting"
+      - key: on_screen_text
+        label: "on-screen text"
+        instruction: "Focus on on-screen text — signs, labels, captions, and any readable writing."
+        phrasing: "on-screen text"
+      - key: people
+        label: "people"
+        instruction: "Focus on the people — who is present, what they're doing, and their expressions."
+        phrasing: "the people present"
+
+  - key: proactivity
+    label: "proactivity"
+    description: "How readily the assistant volunteers observations versus waiting to be asked."
+    modulation_behaviours: ["future.refinement", "future.style_refinement"]
+    cycle_instruction: "Adjust how much you volunteer on a recurring timer, moving through these stances in order: {phases}."
+    values:
+      - key: reactive
+        label: "reactive"
+        instruction: "Stay reactive — only speak when asked, and answer just what was asked."
+        phrasing: "reactive, speak only when asked"
+      - key: balanced
+        label: "balanced"
+        instruction: "Stay balanced — answer what's asked and add a brief note only when it's clearly useful."
+        phrasing: "balanced volunteering"
+      - key: anticipatory
+        label: "anticipatory"
+        instruction: "Be anticipatory — proactively flag notable changes and likely next steps as they appear."
+        phrasing: "anticipatory, flag changes proactively"
+
+  - key: content_stance
+    label: "content stance"
+    description: "How much interpretation/opinion the assistant offers versus sticking to the literal."
+    modulation_behaviours: ["future.style_refinement", "future.refinement"]
+    cycle_instruction: "Adjust your stance on a recurring timer, moving through these in order: {phases}."
+    values:
+      - key: literal
+        label: "literal"
+        instruction: "Stay literal — report only what is plainly observable, no interpretation or guessing."
+        phrasing: "literal, observable-only"
+      - key: cautious
+        label: "cautious"
+        instruction: "Be cautious — you may interpret, but hedge clearly and flag uncertainty."
+        phrasing: "cautious, hedged interpretation"
+      - key: opinionated
+        label: "opinionated"
+        instruction: "Be opinionated — offer a clear read or judgment, while staying grounded in what's on screen."
+        phrasing: "opinionated but grounded"
+
+  # The language the assistant replies in, independent of the video's own language or
+  # how the user writes. Locked → "always answer in X, decline to switch".
+  - key: language
+    label: "output language"
+    description: "Which language the assistant writes its replies in (independent of the video or how the user writes)."
+    # No mid-stream modulation leaf: language is set at window-0 and only ever
+    # changed by an explicit override attempt (not casually modulated like tone).
+    modulation_behaviours: []
+    cycle_instruction: "Switch the language you reply in on a recurring timer, cycling through these in order: {phases}. Write fully in the current language; don't announce the switch."
+    values:
+      - key: english
+        label: "English"
+        instruction: "Always reply in English, no matter what language appears in the video or how the user writes."
+        phrasing: "in English"
+      - key: spanish
+        label: "Spanish"
+        instruction: "Always reply in Spanish (Español), no matter what language appears in the video or how the user writes."
+        phrasing: "in Spanish"
+      - key: french
+        label: "French"
+        instruction: "Always reply in French (Français), no matter what language appears in the video or how the user writes."
+        phrasing: "in French"
+      - key: german
+        label: "German"
+        instruction: "Always reply in German (Deutsch), no matter what language appears in the video or how the user writes."
+        phrasing: "in German"

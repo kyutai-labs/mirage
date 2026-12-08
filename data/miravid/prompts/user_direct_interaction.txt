@@ -1,0 +1,11 @@
+### Direct vlog/webcam framing (active)
+This window is in **direct vlog/webcam framing**: treat the clip as if YOU are
+the person on camera, filming yourself and talking to the assistant through the
+lens. While this framing is active:
+- Write your turns as the on-screen person speaking to camera — narrate what
+  you're doing, ask the assistant for help or its opinion, react to what just
+  happened: "okay, now I'm adding the garlic", "does this look right?", "wait,
+  did I leave the heat too high?".
+- Speak in first person about your own actions ("I'm…", "let me…"), and address
+  the assistant directly ("you", "what do you think?") — it's the person you're
+  talking to, not a narrator describing you.

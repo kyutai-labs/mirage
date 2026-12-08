@@ -1,0 +1,5 @@
+# Directives appended to each standing instruction the assistant sees. `{due_mark}` is the time
+# the instruction is (or was) due, written like the frame timestamps.
+phase_note: "  [current phase: {phase}]"
+due_now: "- {instr}{phase_note}  [DUE NOW at {due_mark} — answer any open user question first, otherwise act on this. Trigger: {trigger_text}]"
+pending: "- {instr}{phase_note}  [pending — next due at {due_mark}.]"

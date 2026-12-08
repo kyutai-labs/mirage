@@ -1,0 +1,17 @@
+# Environment of the MOSS-VL-Realtime baseline (Python 3.12): the versions of the MOSS-VL
+# repository (requirements.txt at 5cf6753) that the model needs, without flash-attn (the model
+# runs with sdpa attention), plus what eval.generate needs.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.1
+accelerate==1.12.0
+torchcodec==0.7.0
+numpy==2.4.3
+pillow==12.1.1
+einops==0.8.2
+fire
+datasets>=4.0
+openai>=2.0
+joblib==1.5.2
+packaging

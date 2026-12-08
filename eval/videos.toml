@@ -1,0 +1,16 @@
+# The folder that holds the videos of each benchmark. The `video_path` and `frames_dir` of a query
+# in eval/queries/ are relative to the folder of its benchmark (see eval/queries/README.md).
+# Replace each placeholder with the path of your copy, or pass another file with `--videos`.
+activitynet = "<ActivityNet videos>"
+charades = "<Charades videos (Charades_v1_480)>"
+longvideobench = "<LongVideoBench videos>"
+mlvu = "<MLVU videos>"
+mvbench = "<MVBench videos>"
+nextqa = "<NExT-QA videos (NExTVideo)>"
+omnimmi = "<OmniMMI videos>"
+perceptiontest = "<Perception Test videos>"
+proactivevideoqa = "<ProactiveVideoQA, with the videos in {WEB,EGO,TV,VAD}/videos>"
+qvhighlights = "<QVHighlights videos>"
+river = "<RIVER videos>"
+streamingbench = "<StreamingBench videos (src/data/videos)>"
+videomme = "<Video-MME videos>"
